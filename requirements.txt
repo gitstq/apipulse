@@ -1,0 +1,3 @@
+# APIPulse - No external dependencies required
+# Pure Python implementation using only standard library
+# Python 3.7+ required
