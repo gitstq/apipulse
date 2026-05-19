@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apipulse"
+version = "1.0.0"
+description = "Lightweight HTTP API Testing CLI Tool - Zero Dependencies"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "APIPulse Team", email = "apipulse@example.com"}
+]
+keywords = ["http", "api", "testing", "cli", "rest", "client"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.8"
+
+[project.scripts]
+apipulse = "apipulse:main"
+ap = "apipulse:main"
+
+[project.optional-dependencies]
+enhanced = ["rich>=13.0.0"]
+tui = ["textual>=0.41.0"]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/apipulse"
+Documentation = "https://github.com/yourusername/apipulse#readme"
+Repository = "https://github.com/yourusername/apipulse"
+Issues = "https://github.com/yourusername/apipulse/issues"
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311', 'py312']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=apipulse --cov-report=term-missing"
